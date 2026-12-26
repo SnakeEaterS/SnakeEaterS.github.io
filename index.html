@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're invited to Sofia's 18th</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5c1231;--rose:#e7b9b8;--pearl:#fbf6f2;--gold:#b8904a;--ink:#3a1022}
+*{box-sizing:border-box;margin:0}body{font:500 1.2rem/1.5 'Cormorant Garamond',serif;background:var(--wine);color:var(--ink);text-align:center}
+h1,h2{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.1}h1{font-size:4.5rem}h2{font-size:2.8rem;margin-bottom:1rem}
+[hidden]{display:none!important}
+#env{min-height:100svh;display:grid;place-content:center;gap:2rem;color:var(--pearl);perspective:900px}
+#letter{width:min(88vw,400px);aspect-ratio:3/2;position:relative;background:var(--rose);border:0;cursor:pointer;box-shadow:0 20px 50px #0007}
+#flap{position:absolute;inset:0 0 40% 0;background:#d99f9f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+#seal{position:absolute;left:50%;top:60%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:var(--gold);color:#fff;font:700 2rem/74px 'Cormorant Garamond'}
+.open #flap{transform:rotateX(180deg)}
+main{max-width:480px;margin:auto;background:var(--pearl);overflow:hidden}
+section{padding:3.5rem 1.5rem}
+/* capiz window lattice */
+.capiz{background:repeating-linear-gradient(90deg,#b8904a44 0 2px,transparent 2px 48px),repeating-linear-gradient(#b8904a44 0 2px,#fff8 2px 48px),var(--pearl)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.photo{width:80%;aspect-ratio:4/5;margin:1.5rem auto;border-radius:999px 999px 0 0;overflow:hidden;border:6px double var(--gold);position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+button,input,select,textarea{font:inherit}
+.btn{background:var(--wine);color:var(--pearl);border:0;padding:.7rem 1.6rem;border-radius:99px;cursor:pointer}
+.link{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit}
+#pullbox{position:relative;height:330px;background:#fff;border:1px solid var(--gold);overflow:hidden}
+#date{padding-top:70px}#date b{display:block;font-size:6rem;line-height:1}
+#shade{position:absolute;inset:0;background:var(--wine);color:var(--pearl);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:1rem;touch-action:none;cursor:grab;border:0;width:100%;transition:transform .3s}
+#rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 10% 1rem}
+.card{flex:0 0 82%;scroll-snap-align:center;background:var(--rose);padding:2rem 1.2rem;border-radius:160px 160px 8px 8px}
+.sw span{display:inline-block;width:42px;height:42px;border-radius:50%;margin:.3rem;border:2px solid #fff}
+form{display:grid;gap:.8rem;text-align:left}input,select,textarea{width:100%;padding:.6rem;border:1px solid var(--gold);background:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="env"><h2>A letter for you</h2><button id="letter" aria-label="Open the invitation"><div id="flap"></div><div id="seal">18</div></button><p>Tap the letter to open</p></div>
+<main hidden>
+<section class="capiz"><p>You are invited to the debut of</p><h1 data-k="name"></h1><div class="photo"><img src="photos/cover.jpg" alt="The debutante"></div><p>Join me as I turn eighteen.</p></section>
+<section><h2>Scratch to see me</h2><div class="photo"><img src="photos/scratch.jpg" alt="Surprise photo"><canvas id="sc"></canvas></div><button class="link" id="skip">Reveal without scratching</button></section>
+<section class="capiz"><h2>Save the date</h2><div id="pullbox"><div id="date"><p data-k="weekday"></p><b data-k="day"></b><p data-k="monthYear"></p><p data-k="time"></p></div><button id="shade">Pull down to reveal<br>▼</button></div></section>
+<section style="padding-inline:0"><h2>The details</h2><p>Swipe sideways</p><div id="rail" tabindex="0">
+<div class="card"><h2>Venue</h2><p data-k="venue"></p><p><a id="map" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+<div class="card"><h2>Dress code</h2><p>Formal. Filipiniana or barong welcome.</p><div class="sw"><span style="background:#5c1231"></span><span style="background:#e7b9b8"></span><span style="background:#b8904a"></span></div><p>Please leave white for the debutante.</p></div>
+<div class="card"><h2>Program</h2><p>5:00 Registration<br>6:00 Grand entrance<br>6:30 Dinner<br>7:30 18 roses and cotillion<br>8:30 18 candles<br>9:00 18 treasures<br>9:30 Party</p></div>
+<div class="card"><h2>Gifts</h2><p>Your presence is the best gift. If you wish to give more, a monetary gift is appreciated.</p></div>
+</div></section>
+<section><h2>A few memories</h2><div class="photo"><img src="photos/gallery1.jpg" alt="Memory 1"></div><div class="photo"><img src="photos/gallery2.jpg" alt="Memory 2"></div><div class="photo"><img src="photos/gallery3.jpg" alt="Memory 3"></div></section>
+<section class="capiz"><h2>RSVP</h2><p>Kindly reply by <span data-k="rsvpBy"></span></p>
+<form id="f"><label>Full name<input name="name" required maxlength="80"></label>
+<label>Will you attend?<select name="attending"><option>Yes</option><option>No</option></select></label>
+<label>Seats, including you<input name="guests" type="number" min="1" max="5" value="1"></label>
+<label>Message for the debutante<textarea name="message" maxlength="500"></textarea></label>
+<button class="btn">Send RSVP</button><p id="st" role="status"></p></form></section>
+</main>
+<script src="config.js"></script><script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=CONFIG[e.dataset.k]);
+$('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.venue);
+const cv=$('#sc'),x=cv.getContext('2d');let down=false,done=false;
+function paint(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;x.fillStyle='#b8904a';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#fff';x.font='28px serif';x.textAlign='center';x.fillText('Scratch here',cv.width/2,cv.height/2)}
+function reveal(){done=true;cv.hidden=true;$('#skip').hidden=true}
+function scratch(e){if(!down||done)return;const r=cv.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,28,0,7);x.fill()}
+cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);scratch(e)};cv.onpointermove=scratch;
+cv.onpointerup=()=>{down=false;const d=x.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(!d[i])c++}if(c/n>.45)reveal()};
+$('#skip').onclick=reveal;
+$('#letter').onclick=()=>{$('#env').classList.add('open');setTimeout(()=>{$('#env').hidden=true;$('main').hidden=false;scrollTo(0,0);paint()},900)};
+const sh=$('#shade');let y0=null,dy=0;
+const openShade=()=>{sh.style.transform='translateY(100%)';sh.disabled=true};
+sh.onpointerdown=e=>{y0=e.clientY;dy=0;sh.style.transition='none';sh.setPointerCapture(e.pointerId)};
+sh.onpointermove=e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`};
+sh.onpointerup=sh.onpointercancel=()=>{y0=null;sh.style.transition='';dy>110?openShade():sh.style.transform=''};
+sh.onclick=e=>{if(e.detail===0)openShade()};
+$('#f').onsubmit=async e=>{e.preventDefault();const st=$('#st'),b=e.target.querySelector('button');
+if(!CONFIG.scriptUrl){st.textContent='RSVP is not connected yet. Please message the host.';return}
+b.disabled=true;st.textContent='Sending…';
+try{const r=await fetch(CONFIG.scriptUrl,{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const j=await r.json();if(!j.ok)throw 0;st.textContent='RSVP sent. Thank you!';e.target.reset()}
+catch{st.textContent='Your RSVP was not sent. Please try again.'}b.disabled=false};
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RSVP list</title>
+<style>body{font:16px system-ui;max-width:800px;margin:auto;padding:1rem;background:#fbf6f2;color:#3a1022}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #b8904a;padding:.5rem;text-align:left}input,button{font:inherit;padding:.5rem}.w{overflow-x:auto}</style>
+<h1>RSVP list</h1><input id="k" type="password" placeholder="gurt"> <button id="go">Show RSVPs</button> <button id="csv" hidden>Download CSV</button>
+<p id="s"></p><div class="w"><table id="t"></table></div>
+<script src="config.js"></script><script>
+let rows=[];const head=['Date sent','Name','Attending','Seats','Message'];
+go.onclick=async()=>{s.textContent='Loading…';try{
+const j=await(await fetch(CONFIG.scriptUrl,{method:'POST',body:JSON.stringify({action:'list',key:k.value})})).json();
+if(!j.ok){s.textContent='Wrong passcode.';return}rows=j.rows;
+const last=new Map(rows.map(r=>[String(r[1]).trim().toLowerCase(),r])),u=[...last.values()],yes=u.filter(r=>r[2]==='Yes');
+s.textContent=`${yes.length} attending (${yes.reduce((a,r)=>a+ +r[3],0)} seats), ${u.length-yes.length} declined. Totals use each name's latest reply.`;
+t.textContent='';[head,...rows].forEach((r,i)=>{const tr=t.insertRow();r.forEach(v=>{const c=document.createElement(i?'td':'th');c.textContent=v;tr.append(c)})});csv.hidden=false}
+catch{s.textContent='Could not load. Check scriptUrl in config.js.'}};
+csv.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[head,...rows].map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='rsvps.csv';a.click()};
+</script>
