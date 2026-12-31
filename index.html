@@ -78,9 +78,10 @@ main>section:not(:first-child){position:relative}
 .rod{background:linear-gradient(#d9b8e8,#8a3b72 30%,#5c1231 65%,#3d1459)}
 #paper{background:linear-gradient(90deg,#8a5a9e,#ecdcf5 14%,#fbf5ff 50%,#ecdcf5 86%,#8a5a9e);color:#4a0f3a}#date em{color:#6b2a7a}
 #count{display:flex;justify-content:center;gap:.5rem}#count div{flex:1;max-width:90px;padding:.7rem 0;border-radius:16px;background:linear-gradient(160deg,#5c1231,#6b2a8a);color:#fff;box-shadow:0 5px 0 #2d0a22}#count b{display:block;font-size:2.2rem;line-height:1.1}#count small{font-size:.85rem}
+#o-wrap{left:50%;top:50%;translate:-50% -50%;perspective:1400px}#o-wrap>*{position:absolute}#o-card{translate:none;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div id="env"><div id="o-inside"></div><img id="o-card" src="photos/cover.jpg" alt=""><div id="o-pocket"></div><div id="o-flap"></div><h2 class="tag">A letter for you</h2><button id="o-seal" aria-label="Open the invitation">18</button><p class="tag">Tap the letter to open</p></div>
+<div id="env"><div id="o-wrap"><div id="o-inside"></div><img id="o-card" src="photos/cover.jpg" alt=""><div id="o-pocket"></div><div id="o-flap"></div><h2 class="tag">A letter for you</h2><button id="o-seal" aria-label="Open the invitation">18</button><p class="tag">Tap the letter to open</p></div></div>
 <div id="toast" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
 <main hidden>
 <section class="cover"><img id="inv" src="photos/cover.jpg" alt="VIP pass invitation to Janelle’s 18th birthday, Friday 12 March 2027, 6PM, Seda Ballroom, Vertis North, QC. RSVP to Josephine, Viber +65 94316512"></section>
@@ -126,23 +127,29 @@ cv.onpointerup=cv.onpointercancel=()=>{last=null;if(!done)cleared()};
 $('#skip').onclick=reveal;
 const env=$('#env'),mn=$('main');
 const IW=667,IH=442;
-function fit(){const vw=env.clientWidth,vh=env.clientHeight,s=Math.max(vw/IW,vh/IH),l=(vw-IW*s)/2,t=(vh-IH*s)/2,r=l+IW*s,b=t+IH*s,y=t+266*s,c=vw/2;
+const wrap=$('#o-wrap'),card=$('#o-card');let side=false;
+const pose=y=>`translate(-50%,-50%) translateY(${y}px) rotate(${side?-90:0}deg)`;
+function fit(){side=env.clientHeight>env.clientWidth;const vw=side?env.clientHeight:env.clientWidth,vh=side?env.clientWidth:env.clientHeight;
+wrap.style.width=vw+'px';wrap.style.height=vh+'px';wrap.style.rotate=side?'90deg':'0deg';
+card.style.width=Math.min(env.clientWidth*.78,env.clientHeight*.52)+'px';if(!opened)card.style.transform=pose(vh);
+const s=Math.max(vw/IW,vh/IH),l=(vw-IW*s)/2,t=(vh-IH*s)/2,r=l+IW*s,b=t+IH*s,y=t+266*s,c=vw/2;
 const P=a=>'polygon('+a.map(p=>p[0]+'px '+p[1]+'px').join(',')+')';
 $('#o-flap').style.clipPath=P([[l,t],[r,t],[c,y]]);$('#o-pocket').style.clipPath=P([[l,t],[c,y],[r,t],[r,b],[l,b]]);$('#o-seal').style.top=y+'px';$('#o-flap').style.transformOrigin='50% '+Math.max(0,t)+'px'}
-fit();addEventListener('resize',()=>{if(!env.hidden)fit()});
-function enter(){env.hidden=true;document.body.style.overflow='';scrollTo(0,0);paint();cards();unrollSetup();toast('♡ Welcome to my debut ♡')}
 let opened=false;
+fit();addEventListener('resize',()=>{if(!env.hidden&&!opened)fit()});
+function enter(){env.hidden=true;document.body.style.overflow='';scrollTo(0,0);paint();cards();unrollSetup();toast('♡ Welcome to my debut ♡')}
 env.onclick=async()=>{if(opened)return;opened=true;
 if(calm){mn.hidden=false;return enter()}
-const flap=$('#o-flap'),card=$('#o-card'),soft='cubic-bezier(.45,.05,.25,1)',go=(el,k,d,o={})=>el.animate(k,{duration:d,easing:soft,fill:'forwards',...o}).finished;
+const flap=$('#o-flap'),soft='cubic-bezier(.45,.05,.25,1)',go=(el,k,d,o={})=>el.animate(k,{duration:d,easing:soft,fill:'forwards',...o}).finished;
 const seal=$('#o-seal');seal.style.animation='none';
 env.querySelectorAll('.tag').forEach(e=>go(e,[{opacity:1},{opacity:0}],300));
 await go(seal,[{scale:1,opacity:1},{scale:1.7,opacity:0}],450);
 await go(flap,[{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(90deg)',filter:'brightness(.7)'}],700,{easing:'ease-in'});
 flap.style.zIndex=0;
 await go(flap,[{transform:'rotateX(90deg)',filter:'brightness(.7)'},{transform:'rotateX(165deg)',filter:'brightness(.9)'}],600,{easing:'ease-out'});
-go($('#o-pocket'),[{transform:'none'},{transform:'translateY(100%)'}],1300,{delay:500});
-await go(card,[{transform:'translateY(45vh)'},{transform:'translateY(0)'}],1400);
+const slid=go($('#o-pocket'),[{transform:'none'},{transform:'translateY(100%)'}],1300,{delay:500});
+await Promise.all([slid,go(card,[{transform:pose(wrap.clientHeight)},{transform:pose(0)}],1500)]);
+env.append(card);card.getAnimations().forEach(a=>a.cancel());card.style.cssText+=';position:absolute;z-index:9;transform:none;translate:-50% -50%';
 mn.hidden=false;document.body.style.overflow='hidden';scrollTo(0,0);
 const a=card.getBoundingClientRect(),b=$('#inv').getBoundingClientRect(),k=b.width/a.width;
 env.style.background='none';go($('#o-inside'),[{opacity:1},{opacity:0}],900);go(flap,[{opacity:1},{opacity:0}],500);
