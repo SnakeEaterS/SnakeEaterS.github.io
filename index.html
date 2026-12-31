@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5c1231">
-<title>You're invited to Sofia's 18th</title>
+<title>Janelle’s 18th Birthday</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#5c1231;--rose:#e7b9b8;--pearl:#fbf6f2;--gold:#b8904a;--ink:#3a1022}
@@ -62,18 +62,35 @@ input,select,textarea{font-size:18px;border-radius:12px}
 main>section:not(:first-child){position:relative}
 .roll{position:absolute;left:4px;right:4px;top:0;height:24px;border-radius:99px;background:linear-gradient(#fff,#ff9fd0 30%,#a47ad6 75%,#5c3a80);box-shadow:0 8px 14px #0004;z-index:5;pointer-events:none}
 #toast{position:fixed;left:50%;top:38%;translate:-50% -50%;z-index:10;white-space:nowrap;background:#fff;border:3px solid #ff8fc4;border-radius:99px;padding:.6rem 1.4rem;font-weight:700;pointer-events:none;opacity:0}
+
+#env{position:fixed;inset:0;z-index:8;display:block;min-height:0;overflow:hidden;background:#3b1247;perspective:1400px;cursor:pointer}
+#env>*{position:absolute}#o-inside{inset:0;background:linear-gradient(#4a1438,#7a4a9c)}
+#o-pocket,#o-flap{inset:0;background:url(photos/envelope.jpg) center/cover}#o-pocket{z-index:2;filter:drop-shadow(0 0 1px #fff)}
+#o-flap{z-index:3;transform-origin:50% 0}
+#o-card{z-index:1;left:50%;top:50%;width:min(78vw,52svh);translate:-50% -50%;transform:translateY(45vh);border-radius:14px;height:auto}
+#o-seal{z-index:4;left:50%;translate:-50% -50%;width:96px;height:96px;border-radius:50%;border:5px solid #dcc083;background:#b8904a;color:#fff;font:700 2.4rem 'Cormorant Garamond',serif;box-shadow:0 6px 16px #0006;cursor:pointer;animation:pulse 2s infinite}
+@keyframes pulse{50%{scale:1.08}}
+.tag{z-index:4;left:50%;translate:-50%;white-space:nowrap;background:#5c1231;color:#fff;border-radius:99px;padding:.3rem 1.4rem}h2.tag{top:9%}p.tag{bottom:calc(5% + env(safe-area-inset-bottom))}
+.capiz{background:var(--pearl)}.cover{padding:1rem;background:#14041f}.cover img{height:auto;border-radius:18px}
+.photo{border-radius:0 0 999px 999px}
+.card{border-radius:12px 12px 160px 160px;padding:1.6rem 1rem 5.5rem;background:linear-gradient(165deg,#eef3fc,#b9c9e8 55%,#92a8d1)}
+.card{display:flex;flex-direction:column;justify-content:center;align-items:center}.card ul{list-style:none;padding:0;font-size:1.05rem;line-height:1.35}.card li{margin:.35rem 0}
+.rod{background:linear-gradient(#d9b8e8,#8a3b72 30%,#5c1231 65%,#3d1459)}
+#paper{background:linear-gradient(90deg,#8a5a9e,#ecdcf5 14%,#fbf5ff 50%,#ecdcf5 86%,#8a5a9e);color:#4a0f3a}#date em{color:#6b2a7a}
+#count{display:flex;justify-content:center;gap:.5rem}#count div{flex:1;max-width:90px;padding:.7rem 0;border-radius:16px;background:linear-gradient(160deg,#5c1231,#6b2a8a);color:#fff;box-shadow:0 5px 0 #2d0a22}#count b{display:block;font-size:2.2rem;line-height:1.1}#count small{font-size:.85rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div id="env"><h2>A letter for you</h2><button id="letter" aria-label="Open the invitation"><div id="note">You’re invited</div><div id="pocket"></div><div id="flap"></div><div id="seal">18</div></button><p>Tap the letter to open</p></div>
+<div id="env"><div id="o-inside"></div><img id="o-card" src="photos/cover.jpg" alt=""><div id="o-pocket"></div><div id="o-flap"></div><h2 class="tag">A letter for you</h2><button id="o-seal" aria-label="Open the invitation">18</button><p class="tag">Tap the letter to open</p></div>
 <div id="toast" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
 <main hidden>
-<section class="capiz"><p>You are invited to the debut of</p><h1 data-k="name"></h1><div class="photo"><img src="photos/cover.jpg" alt="The debutante"></div><p>Join me as I turn eighteen.</p></section>
+<section class="cover"><img id="inv" src="photos/cover.jpg" alt="VIP pass invitation to Janelle’s 18th birthday, Friday 12 March 2027, 6PM, Seda Ballroom, Vertis North, QC. RSVP to Josephine, Viber +65 94316512"></section>
 <section><h2>Scratch to see me</h2><div class="photo"><img src="photos/scratch.jpg" alt="Surprise photo"><canvas id="sc"></canvas></div><button class="link" id="skip">Reveal without scratching</button></section>
 <section class="capiz"><h2>Save the date</h2><div id="scroll"><div class="rod"></div><div id="paper"><div id="date"><em>♡ Save the date, bestie ♡</em><p data-k="weekday"></p><b data-k="day" style="display:block;font-size:6rem;line-height:1"></b><p data-k="monthYear"></p><p data-k="time"></p><p>✦ My debut era begins ✦</p></div></div><button class="rod" id="handle">Pull down to unroll ▼</button></div></section>
+<section><h2>Counting down</h2><div id="count"></div><p id="countmsg"></p></section>
 <section style="padding-inline:0"><h2>The details</h2><p>Drag or swipe sideways</p><div id="rail" tabindex="0">
 <div class="card"><h2>Venue</h2><p data-k="venue"></p><p><a id="map" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
-<div class="card"><h2>Dress code</h2><p>Formal. Filipiniana or barong welcome.</p><div class="sw"><span style="background:#5c1231"></span><span style="background:#e7b9b8"></span><span style="background:#b8904a"></span></div><p>Please leave white for the debutante.</p></div>
-<div class="card"><h2>Program</h2><p>5:00 Registration<br>6:00 Grand entrance<br>6:30 Dinner<br>7:30 18 roses and cotillion<br>8:30 18 candles<br>9:00 18 treasures<br>9:30 Party</p></div>
+<div class="card"><h2>Dress code</h2><p>Semi-Formal, Concert Attire</p><div class="sw"><span style="background:#0D1B2A" title="Midnight Navy"></span><span style="background:#A3B18A" title="Sage Green"></span><span style="background:#CDA4A4" title="Dusty Rose"></span></div><p>Midnight Navy · Sage Green · Dusty Rose</p><p>Please leave Serenity Blue for the debutante.</p></div>
+<div class="card"><h2>Program</h2><ul><li>Welcome &amp; Guest Registration</li><li>Grand Entrance of the Debutante</li><li>Introduction of the Debutante</li><li>Dinner</li><li>18 Dance</li><li>18 Songs</li><li>Father - Daughter Dance</li><li>Birthday Song<br>Wishing Moment<br>Cutting of the Cake</li><li>Debutante Thank You Speech</li><li>Starlight Draw for Lucky Guest</li><li>Concert Party</li></ul></div>
 <div class="card"><h2>Gifts</h2><p>Your presence is the best gift. If you wish to give more, a monetary gift is appreciated.</p></div>
 </div><div id="dots" aria-hidden="true"></div></section>
 <section><h2>A few memories</h2><div class="photo"><img src="photos/gallery1.jpg" alt="Memory 1"></div><div class="photo"><img src="photos/gallery2.jpg" alt="Memory 2"></div><div class="photo"><img src="photos/gallery3.jpg" alt="Memory 3"></div></section>
@@ -97,8 +114,9 @@ function tick(){f.clearRect(0,0,fx.width,fx.height);bits=bits.filter(p=>--p.life
 for(const p of bits){p.vy+=.3;p.vx*=.98;p.vy*=.98;p.x+=p.vx+Math.sin(p.a+=.08);p.y+=p.vy;f.globalAlpha=Math.min(1,p.life/40);f.fillStyle=p.c;f.font=p.s+'px serif';f.fillText(p.t,p.x,p.y)}
 if(bits.length)requestAnimationFrame(tick);else run=false}
 const cv=$('#sc'),x=cv.getContext('2d');let last=null,done=false,moves=0,w=0;
+const art=new Image();art.onload=()=>{if(!moves&&!$('main').hidden){w=0;paint()}};art.src='photos/scratch-cover.jpg';
 function paint(){if(done||cv.offsetWidth===w)return;w=cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;x.globalCompositeOperation='source-over';
-const g=x.createLinearGradient(0,0,w,cv.height);['#f6a8cd','#c9b2f5','#a9e3ec','#f3d9a4'].forEach((c,i)=>g.addColorStop(i/3,c));x.fillStyle=g;x.fillRect(0,0,w,cv.height);x.fillStyle='#5c1231';x.font='28px serif';x.textAlign='center';x.fillText('✦ Scratch me ✦',w/2,cv.height/2)}
+if(art.complete&&art.naturalWidth){const k=Math.max(w/art.width,cv.height/art.height);x.drawImage(art,(w-art.width*k)/2,(cv.height-art.height*k)/2,art.width*k,art.height*k)}else{x.fillStyle='#d9b3e6';x.fillRect(0,0,w,cv.height)}x.fillStyle='#fff';x.fillRect(w/2-90,cv.height*.3-30,180,42);x.fillStyle='#5c1231';x.font='28px serif';x.textAlign='center';x.fillText('✦ Scratch me ✦',w/2,cv.height*.3)}
 addEventListener('resize',()=>{if(!$('main').hidden)paint()});
 function reveal(){if(done)return;done=true;cv.style.transition='opacity .8s';cv.style.opacity=0;cv.style.pointerEvents='none';$('#skip').hidden=true;burst();toast('✦ Photo unlocked! ✦')}
 function cleared(){const d=x.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=256){n++;if(!d[i])c++}if(c/n>.45)reveal()}
@@ -106,29 +124,30 @@ function scratch(e){if(!last||done)return;const r=cv.getBoundingClientRect(),p=[
 cv.onpointerdown=e=>{last=true;cv.setPointerCapture(e.pointerId);scratch(e)};cv.onpointermove=scratch;
 cv.onpointerup=cv.onpointercancel=()=>{last=null;if(!done)cleared()};
 $('#skip').onclick=reveal;
-const env=$('#env'),mn=$('main'),lt=$('#letter'),note=$('#note'),cover=mn.firstElementChild;
-const wait=a=>a.finished;
-const mini=cover.cloneNode(true);note.textContent='';note.append(mini);
-function fit(){const W=Math.min(480,document.documentElement.clientWidth);mini.style.width=W+'px';mini.style.transform=`scale(${note.clientWidth/W})`}
-fit();addEventListener('resize',fit);
-function enter(){env.hidden=true;mn.hidden=false;scrollTo(0,0);paint();cards();unrollSetup();toast('♡ Welcome to my debut ♡')}
-lt.onclick=async()=>{if(lt.classList.contains('open'))return;lt.classList.add('open');fit();
-if(calm)return enter();
-const flap=$('#flap'),soft='cubic-bezier(.45,.05,.25,1)';
-await wait(flap.animate([{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(90deg)',filter:'brightness(.75)'}],{duration:550,delay:250,easing:'ease-in',fill:'forwards'}));
+const env=$('#env'),mn=$('main');
+const IW=667,IH=442;
+function fit(){const vw=env.clientWidth,vh=env.clientHeight,s=Math.max(vw/IW,vh/IH),l=(vw-IW*s)/2,t=(vh-IH*s)/2,r=l+IW*s,b=t+IH*s,y=t+266*s,c=vw/2;
+const P=a=>'polygon('+a.map(p=>p[0]+'px '+p[1]+'px').join(',')+')';
+$('#o-flap').style.clipPath=P([[l,t],[r,t],[c,y]]);$('#o-pocket').style.clipPath=P([[l,t],[c,y],[r,t],[r,b],[l,b]]);$('#o-seal').style.top=y+'px';$('#o-flap').style.transformOrigin='50% '+Math.max(0,t)+'px'}
+fit();addEventListener('resize',()=>{if(!env.hidden)fit()});
+function enter(){env.hidden=true;document.body.style.overflow='';scrollTo(0,0);paint();cards();unrollSetup();toast('♡ Welcome to my debut ♡')}
+let opened=false;
+env.onclick=async()=>{if(opened)return;opened=true;
+if(calm){mn.hidden=false;return enter()}
+const flap=$('#o-flap'),card=$('#o-card'),soft='cubic-bezier(.45,.05,.25,1)',go=(el,k,d,o={})=>el.animate(k,{duration:d,easing:soft,fill:'forwards',...o}).finished;
+const seal=$('#o-seal');seal.style.animation='none';
+env.querySelectorAll('.tag').forEach(e=>go(e,[{opacity:1},{opacity:0}],300));
+await go(seal,[{scale:1,opacity:1},{scale:1.7,opacity:0}],450);
+await go(flap,[{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(90deg)',filter:'brightness(.7)'}],700,{easing:'ease-in'});
 flap.style.zIndex=0;
-await wait(flap.animate([{transform:'rotateX(90deg)',filter:'brightness(.75)'},{transform:'rotateX(180deg)',filter:'brightness(.95)'}],{duration:550,easing:'ease-out',fill:'forwards'}));
-await wait(note.animate([{transform:'translateY(0)'},{transform:'translateY(-78%)'}],{duration:1100,easing:soft,fill:'forwards'}));
-const n=note.getBoundingClientRect();
-mn.hidden=false;scrollTo(0,0);
-const vw=document.documentElement.clientWidth,W=Math.min(480,vw);
-mn.style.cssText=`position:absolute;top:0;margin:0;left:${(vw-W)/2}px;width:${W}px;transform-origin:0 0;z-index:8`;
-const m=mn.getBoundingClientRect(),s=n.width/W,H=mn.offsetHeight,V=innerHeight;
-env.querySelectorAll('h2,p').forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}));
-note.style.visibility='hidden';
-lt.animate([{transform:'none',opacity:1},{transform:'translateY(70vh)',opacity:0}],{duration:1000,easing:soft,fill:'forwards'});
-await wait(mn.animate([{transform:`translate(${n.left-m.left}px,${n.top-m.top}px) scale(${s})`,clipPath:`inset(0 0 ${H-n.height/s}px 0)`,boxShadow:'0 20px 60px #0008'},{transform:'none',clipPath:`inset(0 0 ${Math.max(0,H-V)}px 0)`}],{duration:1300,easing:soft}));
-mn.style.cssText='';enter();burst()};
+await go(flap,[{transform:'rotateX(90deg)',filter:'brightness(.7)'},{transform:'rotateX(165deg)',filter:'brightness(.9)'}],600,{easing:'ease-out'});
+go($('#o-pocket'),[{transform:'none'},{transform:'translateY(100%)'}],1300,{delay:500});
+await go(card,[{transform:'translateY(45vh)'},{transform:'translateY(0)'}],1400);
+mn.hidden=false;document.body.style.overflow='hidden';scrollTo(0,0);
+const a=card.getBoundingClientRect(),b=$('#inv').getBoundingClientRect(),k=b.width/a.width;
+env.style.background='none';go($('#o-inside'),[{opacity:1},{opacity:0}],900);go(flap,[{opacity:1},{opacity:0}],500);
+await go(card,[{transform:'none'},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${k})`}],1000);
+enter();burst()};
 function toast(t){const e=$('#toast');e.textContent=t;e.animate([{opacity:0,scale:.5},{opacity:1,scale:1.08,offset:.15},{opacity:1,scale:1,offset:.85},{opacity:0,scale:.9}],2200)}
 let rolled=false;
 function unrollSetup(){if(rolled||calm)return;rolled=true;
@@ -153,6 +172,11 @@ let sx=null,sl=0,px=0,v=0;
 rail.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;sx=px=e.clientX;sl=rail.scrollLeft;v=0;rail.classList.add('drag');rail.setPointerCapture(e.pointerId)};
 rail.onpointermove=e=>{if(sx===null)return;rail.scrollLeft=sl-(e.clientX-sx);v=e.clientX-px;px=e.clientX};
 rail.onpointerup=rail.onpointercancel=()=>{if(sx===null)return;sx=null;rail.scrollTo({left:pos(cs[near(rail.scrollLeft-v*8)]),behavior:'smooth'});setTimeout(()=>rail.classList.remove('drag'),600)};
+const when=Date.parse('2027-03-12T18:00:00+08:00');
+function count(){const s=Math.max(0,Math.floor((when-Date.now())/1000));
+$('#count').innerHTML=[['Days',s/86400],['Hours',s/3600%24],['Mins',s/60%60],['Secs',s%60]].map(([n,v])=>`<div><b>${Math.floor(v)}</b><small>${n}</small></div>`).join('');
+$('#countmsg').textContent=s?'until 12 March 2027, 6:00 PM':'The celebration has begun!'}
+count();setInterval(count,1000);
 $('#f').onsubmit=async e=>{e.preventDefault();const st=$('#st'),b=e.target.querySelector('button');
 if(!CONFIG.scriptUrl){st.textContent='RSVP is not connected yet. Please message the host.';return}
 b.disabled=true;st.textContent='Sending…';
