@@ -79,9 +79,31 @@ main>section:not(:first-child){position:relative}
 #paper{background:linear-gradient(90deg,#8a5a9e,#ecdcf5 14%,#fbf5ff 50%,#ecdcf5 86%,#8a5a9e);color:#4a0f3a}#date em{color:#6b2a7a}
 #count{display:flex;justify-content:center;gap:.5rem}#count div{flex:1;max-width:90px;padding:.7rem 0;border-radius:16px;background:linear-gradient(160deg,#5c1231,#6b2a8a);color:#fff;box-shadow:0 5px 0 #2d0a22}#count b{display:block;font-size:2.2rem;line-height:1.1}#count small{font-size:.85rem}
 #o-wrap{left:50%;top:50%;translate:-50% -50%;perspective:1400px}#o-wrap>*{position:absolute}#o-card{translate:none;margin:0}
+
+#env,#o-inside{background:linear-gradient(135deg,#1a0630,#4b1248)}
+#o-pocket,#o-flap{background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/47px 53px,radial-gradient(circle,#ffd98a 1px,transparent 2px) 19px 23px/71px 67px,linear-gradient(120deg,#2b0a4a,#6d2a86 35%,#a3477f 50%,#5c1650 68%,#22083d)}
+#o-flap{background:radial-gradient(circle,#fff 1px,transparent 2px) 9px 5px/43px 49px,linear-gradient(160deg,#8d3b9c,#5c1231 55%,#b0568f)}
+#o-pocket{filter:none}#o-pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff4 50%,transparent 60%) 0 0/300% 100%;animation:sheen 4s linear infinite}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
+.edge{position:absolute;inset:0;width:100%;height:100%}
+.ls{position:absolute;bottom:5%;height:40%;width:auto;aspect-ratio:120/260;object-fit:contain;filter:drop-shadow(0 0 12px #e7b0ff)}.ls.a{left:5%;rotate:-16deg}.ls.b{left:19%;height:28%;rotate:10deg}.ls.c{right:19%;height:28%;rotate:-10deg}.ls.d{right:5%;rotate:16deg}
+#o-seal{width:108px;height:108px;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9a93f 45%,#8a5a12);border:4px double #fff1c2;box-shadow:0 0 0 7px #f0cf7a55,0 0 34px 8px #ff9fe0aa}
+.tag{border:2px solid #f0cf7a}
+#o-rays{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;background:repeating-conic-gradient(#ffe6a355 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(#000,transparent 65%);mask:radial-gradient(#000,transparent 65%)}
+#o-card{filter:drop-shadow(0 0 22px #e39bff)}
+.card{cursor:pointer}.sw button{width:46px;height:46px;border-radius:50%;margin:.3rem;border:3px solid #fff;box-shadow:0 2px 8px #0005;cursor:pointer}.sw button[aria-pressed=true]{outline:3px solid #5c1231;transform:scale(1.15)}.sw output{display:block;min-height:1.6em;font-weight:700}
+.card ul.tl{position:relative;text-align:left;align-self:stretch;margin-left:.5rem}.tl li{position:relative;padding-left:1.5rem;margin:0;padding-bottom:.7rem}
+.tl li::before{content:"";position:absolute;left:0;top:.35em;width:12px;height:12px;border-radius:50%;background:#5c1231;border:2px solid #fff;z-index:1}.tl li:not(:last-child)::after{content:"";position:absolute;left:5px;top:.5em;bottom:-.5em;width:2px;background:#6b2a8a}
+.more{margin-top:.8rem;background:#5c1231;color:#fff;border:0;border-radius:99px;padding:.5rem 1.2rem;cursor:pointer}
+dialog{margin:auto;border:0;padding:0;background:none;width:min(92vw,440px);max-height:86vh;max-height:86dvh;overflow:visible}
+dialog::backdrop{background:#1a063088;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+dialog .card{display:flex;width:100%;max-height:86vh;max-height:86dvh;overflow:auto;border-radius:28px;padding:2rem 1.4rem;font-size:1.3rem;cursor:auto;transform:none;color:var(--ink);text-align:center}
+dialog .card ul.tl{font-size:1.2rem;flex:none}dialog .more{display:none}
+#x{position:absolute;right:-6px;top:-14px;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:#5c1231;color:#fff;font-size:1.5rem;cursor:pointer;z-index:2}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div id="env"><div id="o-wrap"><div id="o-inside"></div><img id="o-card" src="photos/cover.jpg" alt=""><div id="o-pocket"></div><div id="o-flap"></div><h2 class="tag">A letter for you</h2><button id="o-seal" aria-label="Open the invitation">18</button><p class="tag">Tap the letter to open</p></div></div>
+<div id="env"><div id="o-wrap"><div id="o-inside"></div><img id="o-card" src="photos/cover.jpg" alt=""><div id="o-rays"></div><div id="o-pocket"><svg class="edge" aria-hidden="true"><polyline fill="none" stroke="#f0cf7a" stroke-width="7"/></svg><img class="ls a" src="photos/stick1.svg" alt=""><img class="ls b" src="photos/stick2.svg" alt=""><img class="ls c" src="photos/stick3.svg" alt=""><img class="ls d" src="photos/stick1.svg" alt=""></div><div id="o-flap"><svg class="edge" aria-hidden="true"><polyline fill="none" stroke="#f0cf7a" stroke-width="7"/></svg></div><h2 class="tag">A letter for you</h2><button id="o-seal" aria-label="Open the invitation">18</button><p class="tag">Tap the letter to open</p></div></div>
+<dialog id="dlg" aria-label="Details"><button id="x" aria-label="Close">✕</button><div id="dbody"></div></dialog>
 <div id="toast" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
 <main hidden>
 <section class="cover"><img id="inv" src="photos/cover.jpg" alt="VIP pass invitation to Janelle’s 18th birthday, Friday 12 March 2027, 6PM, Seda Ballroom, Vertis North, QC. RSVP to Josephine, Viber +65 94316512"></section>
@@ -90,8 +112,8 @@ main>section:not(:first-child){position:relative}
 <section><h2>Counting down</h2><div id="count"></div><p id="countmsg"></p></section>
 <section style="padding-inline:0"><h2>The details</h2><p>Drag or swipe sideways</p><div id="rail" tabindex="0">
 <div class="card"><h2>Venue</h2><p data-k="venue"></p><p><a id="map" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
-<div class="card"><h2>Dress code</h2><p>Semi-Formal, Concert Attire</p><div class="sw"><span style="background:#0D1B2A" title="Midnight Navy"></span><span style="background:#A3B18A" title="Sage Green"></span><span style="background:#CDA4A4" title="Dusty Rose"></span></div><p>Midnight Navy · Sage Green · Dusty Rose</p><p>Please leave Serenity Blue for the debutante.</p></div>
-<div class="card"><h2>Program</h2><ul><li>Welcome &amp; Guest Registration</li><li>Grand Entrance of the Debutante</li><li>Introduction of the Debutante</li><li>Dinner</li><li>18 Dance</li><li>18 Songs</li><li>Father - Daughter Dance</li><li>Birthday Song<br>Wishing Moment<br>Cutting of the Cake</li><li>Debutante Thank You Speech</li><li>Starlight Draw for Lucky Guest</li><li>Concert Party</li></ul></div>
+<div class="card"><h2>Dress code</h2><p>Semi-Formal, Concert Attire</p><div class="sw"><button style="background:#0D1B2A" data-name="Midnight Navy" aria-label="Midnight Navy" aria-pressed="false"></button><button style="background:#A3B18A" data-name="Sage Green" aria-label="Sage Green" aria-pressed="false"></button><button style="background:#CDA4A4" data-name="Dusty Rose" aria-label="Dusty Rose" aria-pressed="false"></button><output>Tap a colour</output></div><p>Please leave Serenity Blue for the debutante.</p></div>
+<div class="card"><h2>Program</h2><ul class="tl"><li>Welcome &amp; Guest Registration</li><li>Grand Entrance of the Debutante</li><li>Introduction of the Debutante</li><li>Dinner</li><li>18 Dance</li><li>18 Songs</li><li>Father - Daughter Dance</li><li>Birthday Song<br>Wishing Moment<br>Cutting of the Cake</li><li>Debutante Thank You Speech</li><li>Starlight Draw for Lucky Guest</li><li>Concert Party</li></ul></div>
 <div class="card"><h2>Gifts</h2><p>Your presence is the best gift. If you wish to give more, a monetary gift is appreciated.</p></div>
 </div><div id="dots" aria-hidden="true"></div></section>
 <section><h2>A few memories</h2><div class="photo"><img src="photos/gallery1.jpg" alt="Memory 1"></div><div class="photo"><img src="photos/gallery2.jpg" alt="Memory 2"></div><div class="photo"><img src="photos/gallery3.jpg" alt="Memory 3"></div></section>
@@ -134,14 +156,14 @@ wrap.style.width=vw+'px';wrap.style.height=vh+'px';wrap.style.rotate=side?'90deg
 card.style.width=Math.min(env.clientWidth*.78,env.clientHeight*.52)+'px';if(!opened)card.style.transform=pose(vh);
 const s=Math.max(vw/IW,vh/IH),l=(vw-IW*s)/2,t=(vh-IH*s)/2,r=l+IW*s,b=t+IH*s,y=t+266*s,c=vw/2;
 const P=a=>'polygon('+a.map(p=>p[0]+'px '+p[1]+'px').join(',')+')';
-$('#o-flap').style.clipPath=P([[l,t],[r,t],[c,y]]);$('#o-pocket').style.clipPath=P([[l,t],[c,y],[r,t],[r,b],[l,b]]);$('#o-seal').style.top=y+'px';$('#o-flap').style.transformOrigin='50% '+Math.max(0,t)+'px'}
+$('#o-flap').style.clipPath=P([[l,t],[r,t],[c,y]]);$('#o-pocket').style.clipPath=P([[l,t],[c,y],[r,t],[r,b],[l,b]]);$('#o-seal').style.top=y+'px';wrap.querySelectorAll('polyline').forEach(q=>q.setAttribute('points',l+','+t+' '+c+','+y+' '+r+','+t));$('#o-flap').style.transformOrigin='50% '+Math.max(0,t)+'px'}
 let opened=false;
 fit();addEventListener('resize',()=>{if(!env.hidden&&!opened)fit()});
 function enter(){env.hidden=true;document.body.style.overflow='';scrollTo(0,0);paint();cards();unrollSetup();toast('♡ Welcome to my debut ♡')}
 env.onclick=async()=>{if(opened)return;opened=true;
 if(calm){mn.hidden=false;return enter()}
 const flap=$('#o-flap'),soft='cubic-bezier(.45,.05,.25,1)',go=(el,k,d,o={})=>el.animate(k,{duration:d,easing:soft,fill:'forwards',...o}).finished;
-const seal=$('#o-seal');seal.style.animation='none';
+const seal=$('#o-seal');burst();go(wrap,[{scale:1},{scale:1.06},{scale:1}],900);$('#o-rays').animate([{opacity:0,rotate:'0deg'},{opacity:1,offset:.4},{opacity:0,rotate:'70deg'}],{duration:4200,delay:700});seal.style.animation='none';
 env.querySelectorAll('.tag').forEach(e=>go(e,[{opacity:1},{opacity:0}],300));
 await go(seal,[{scale:1,opacity:1},{scale:1.7,opacity:0}],450);
 await go(flap,[{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(90deg)',filter:'brightness(.7)'}],700,{easing:'ease-in'});
@@ -176,7 +198,7 @@ const near=v=>cs.reduce((b,c,i)=>Math.abs(pos(c)-v)<Math.abs(pos(cs[b])-v)?i:b,0
 function cards(){const n=near(rail.scrollLeft);cs.forEach((c,i)=>{const d=Math.max(-1,Math.min(1,(pos(c)-rail.scrollLeft)/c.offsetWidth));c.style.transform=`rotateY(${-d*28}deg) scale(${1-Math.abs(d)*.14})`;c.style.filter=`brightness(${1-Math.abs(d)*.15})`;c.classList.toggle('on',i===n);dots[i].classList.toggle('on',i===n)})}
 rail.onscroll=cards;
 let sx=null,sl=0,px=0,v=0;
-rail.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;sx=px=e.clientX;sl=rail.scrollLeft;v=0;rail.classList.add('drag');rail.setPointerCapture(e.pointerId)};
+rail.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('a,button'))return;sx=px=e.clientX;sl=rail.scrollLeft;v=0;rail.classList.add('drag');rail.setPointerCapture(e.pointerId)};
 rail.onpointermove=e=>{if(sx===null)return;rail.scrollLeft=sl-(e.clientX-sx);v=e.clientX-px;px=e.clientX};
 rail.onpointerup=rail.onpointercancel=()=>{if(sx===null)return;sx=null;rail.scrollTo({left:pos(cs[near(rail.scrollLeft-v*8)]),behavior:'smooth'});setTimeout(()=>rail.classList.remove('drag'),600)};
 const when=Date.parse('2027-03-12T18:00:00+08:00');
@@ -184,6 +206,13 @@ function count(){const s=Math.max(0,Math.floor((when-Date.now())/1000));
 $('#count').innerHTML=[['Days',s/86400],['Hours',s/3600%24],['Mins',s/60%60],['Secs',s%60]].map(([n,v])=>`<div><b>${Math.floor(v)}</b><small>${n}</small></div>`).join('');
 $('#countmsg').textContent=s?'until 12 March 2027, 6:00 PM':'The celebration has begun!'}
 count();setInterval(count,1000);
+const dlg=$('#dlg');let down0=[0,0];
+document.querySelectorAll('#rail .card').forEach(c=>{const b=document.createElement('button');b.className='more';b.textContent='View details';c.append(b)});
+function openCard(c){const k=c.cloneNode(true);k.removeAttribute('style');k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));$('#dbody').replaceChildren(k);document.body.style.overflow='hidden';dlg.showModal();if(!calm)dlg.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.3,1.3,.5,1)'})}
+rail.addEventListener('pointerdown',e=>down0=[e.clientX,e.clientY]);
+rail.addEventListener('click',e=>{if(e.target.closest('a,.sw'))return;const more=e.target.closest('.more');if(!more&&Math.hypot(e.clientX-down0[0],e.clientY-down0[1])>8)return;const c=more?more.parentElement:(document.elementFromPoint(e.clientX,e.clientY)||rail).closest('#rail .card');if(c)openCard(c)});
+document.addEventListener('click',e=>{const b=e.target.closest('.sw button');if(!b)return;const s=b.parentElement;s.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));s.querySelector('output').textContent=b.dataset.name});
+$('#x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>document.body.style.overflow='';
 $('#f').onsubmit=async e=>{e.preventDefault();const st=$('#st'),b=e.target.querySelector('button');
 if(!CONFIG.scriptUrl){st.textContent='RSVP is not connected yet. Please message the host.';return}
 b.disabled=true;st.textContent='Sending…';
