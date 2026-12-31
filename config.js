@@ -7,5 +7,5 @@ const CONFIG = {
   time: "6:00 in the evening",
   venue: "Seda Ballroom, Vertis North, QC",
   rsvpBy: "February 27, 2027",
-  scriptUrl: ""   // paste your Google Apps Script web app URL here
+  scriptUrl: "https://script.google.com/macros/s/AKfycbyefjtqV1YWXO7Ah4bCMUZcMdU_jq73BGavum1HdN2UcNVuYll5azdbRe0q-96pwM4/exec"
 };
