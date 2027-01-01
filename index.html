@@ -1,6 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07040f">
 <title>Janelle’s 18th Birthday</title>
+<meta property="og:type" content="website"><meta property="og:url" content="https://snakeeaters.github.io/">
+<meta property="og:title" content="You’re invited to Janelle’s 18th Birthday"><meta property="og:description" content="Open your VIP invitation">
+<meta property="og:image" content="https://snakeeaters.github.io/photos/preview.jpg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#5c1231;--rose:#e7b9b8;--pearl:#fbf6f2;--gold:#b8904a;--ink:#3a1022}
@@ -123,6 +127,9 @@ input,select,textarea{background:#1c1036;color:#f4ecff;border-color:#8b5cd6}
 .photo,.cover img{border:3px solid #c9a2ff;box-shadow:0 0 8px #c9a2ff,0 0 24px #9d5cff,inset 0 0 12px #9d5cff}
 .btn{background:linear-gradient(110deg,#ff8fc4,#b98cff,#7fd8e8);color:#2a0a1a;border:2px solid #fff;box-shadow:0 4px 0 #6d4a99}
 .btn:hover{background:linear-gradient(110deg,#ff8fc4,#b98cff,#7fd8e8)}.btn:active{box-shadow:0 1px 0 #6d4a99}
+
+dialog .card{color:#f4ecff}.outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem;width:100%;flex:none}.outfits img{height:auto;aspect-ratio:2/3;border-radius:12px;border:2px solid #c9a2ff}
+.more{margin-top:.8rem;background:linear-gradient(110deg,#ff8fc4,#b98cff,#7fd8e8);color:#2a0a1a;font-weight:700;border:2px solid #fff;border-radius:99px;padding:.5rem 1.2rem;cursor:pointer}dialog .more{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="env"><button id="gate" aria-label="Open the invitation"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="gl"><stop offset="0" stop-color="#8b4dff" stop-opacity=".55"/><stop offset="1" stop-color="#8b4dff" stop-opacity="0"/></radialGradient><linearGradient id="hd"><stop offset="0" stop-color="#0d0918"/><stop offset=".45" stop-color="#342a4d"/><stop offset="1" stop-color="#0d0918"/></linearGradient><filter id="nb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg><svg class="half l" viewBox="0 0 400 800" aria-hidden="true"><clipPath id="cl"><polygon points="200,-1500 200,110 228,200 178,250 222,300 200,345 200,2300 -1500,2300 -1500,-1500"/></clipPath><g clip-path="url(#cl)"><rect x="-2000" y="-2000" width="4400" height="4800" fill="#07040f"/><circle cx="200" cy="262" r="230" fill="url(#gl)"/>
@@ -140,6 +147,7 @@ input,select,textarea{background:#1c1036;color:#f4ecff;border-color:#8b5cd6}
 <path d="M170 350h60l-6 45h-48z" fill="#2a2140"/><rect x="164" y="392" width="72" height="270" rx="30" fill="url(#hd)"/>
 <circle cx="200" cy="450" r="28" fill="#120a22" stroke="#d9b8ff" stroke-width="4"/><text x="200" y="460" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="700" font-size="30" fill="#f4ecff">18</text>
 <g text-anchor="middle" fill="#f4ecff" style="text-shadow:0 0 12px #9d5cff"><text x="200" y="55" font-family="'Pinyon Script',cursive" font-size="42">You’re invited to</text><text x="200" y="98" font-family="'Pinyon Script',cursive" font-size="42">Janelle’s 18th Birthday</text><text x="200" y="740" font-family="'Cormorant Garamond',serif" font-size="24" letter-spacing="2">Tap the star to open</text></g><rect x="166" y="640" width="68" height="14" rx="7" fill="#c9a2ff" filter="url(#nb)"/></g></svg></button></div>
+<dialog id="dlg" aria-label="Dress code"><button id="x" aria-label="Close">✕</button><div id="dbody"></div></dialog>
 <div id="toast" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
 <main hidden>
 <section class="cover"><img id="inv" src="photos/cover.jpg" alt="VIP pass invitation to Janelle’s 18th birthday, Friday 12 March 2027, 6PM, Seda Ballroom, Vertis North, QC. RSVP to Josephine, Viber +65 94316512"></section>
@@ -148,16 +156,16 @@ input,select,textarea{background:#1c1036;color:#f4ecff;border-color:#8b5cd6}
 <section><h2>Counting down</h2><div id="count"></div><p id="countmsg"></p></section>
 <section style="padding-inline:0"><h2>The details</h2><p>Drag or swipe sideways</p><div id="rail" tabindex="0">
 <div class="card"><h2>Venue</h2><p data-k="venue"></p><p><a id="map" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
-<div class="card"><h2>Dress code</h2><p>Semi-Formal, Concert Attire</p><div class="sw"><button style="background:#0D1B2A" data-name="Midnight Navy" aria-label="Midnight Navy" aria-pressed="false"></button><button style="background:#A3B18A" data-name="Sage Green" aria-label="Sage Green" aria-pressed="false"></button><button style="background:#CDA4A4" data-name="Dusty Rose" aria-label="Dusty Rose" aria-pressed="false"></button><output>Tap a colour</output></div><p>Please leave Serenity Blue for the debutante.</p></div>
+<div class="card"><h2>Dress code</h2><p>Semi-Formal, Concert Attire</p><div class="sw"><button style="background:#A8B8ED" data-name="Periwinkle" aria-label="Periwinkle" aria-pressed="false"></button><button style="background:#470D3D" data-name="Plum" aria-label="Plum" aria-pressed="false"></button><button style="background:#671432" data-name="Burgundy" aria-label="Burgundy" aria-pressed="false"></button><output>Tap a colour</output></div><p>Please leave Serenity Blue for the debutante.</p><button class="more" id="looks">See outfit ideas</button></div>
 <div class="card"><h2>Program</h2><ul class="tl"><li>Welcome &amp; Guest Registration</li><li>Debutante Grand Entrance</li><li>Prayer</li><li>Parents Welcoming Remarks</li><li>Debutante Performance</li><li>18 Dance</li><li>Celebration Dinner</li><li>Live Performance</li><li>18 Songs</li><li>Father - Daughter Dance</li><li>Cake Candle Lighting</li><li>Debutante Thank You Speech</li><li>Star Light Draw for Lucky Guest</li><li>Concert Party</li></ul></div>
 <div class="card"><h2>Gifts</h2><p>Your presence is the best gift. If you wish to give more, a monetary gift is appreciated.</p></div>
 </div><div id="dots" aria-hidden="true"></div></section>
 <section><h2>A few memories</h2><div class="photo"><img src="photos/gallery1.jpg" alt="Memory 1"></div><div class="photo"><img src="photos/gallery2.jpg" alt="Memory 2"></div><div class="photo"><img src="photos/gallery3.jpg" alt="Memory 3"></div></section>
 <section class="capiz"><h2>RSVP</h2><p>Kindly reply by <span data-k="rsvpBy"></span></p>
 <form id="f"><label>Full name<input name="name" required maxlength="80"></label>
-<label>Will you attend?<select name="attending"><option>Yes</option><option>No</option></select></label>
-<label>Seats, including you<input name="guests" type="number" min="1" max="5" value="1"></label>
-<label>Message for the debutante<textarea name="message" maxlength="500"></textarea></label>
+<label>Will you attend?<select name="attending" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+<label>Seats, including you<input name="guests" type="number" min="1" max="5" value="1" step="1" required></label>
+<label>Names of attendees<textarea name="message" required maxlength="500" placeholder="Separate names with commas"></textarea></label>
 <button class="btn">Send RSVP</button><p id="st" role="status"></p></form></section>
 </main>
 <script src="config.js"></script><script>
@@ -189,7 +197,7 @@ document.body.style.overflow='hidden';
 let opened=false;
 $('#gate').onclick=async()=>{if(opened)return;opened=true;mn.hidden=false;scrollTo(0,0);paint();
 if(calm)return enter();
-const L=$('.half.l'),R=$('.half.r'),o={duration:1500,delay:600,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'};
+const L=$('.half.l'),R=$('.half.r'),o={duration:2500,delay:600,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'};
 $('#gate').animate([{filter:'brightness(1)'},{filter:'brightness(2.2)',offset:.6},{filter:'brightness(1.2)'}],{duration:800});
 setTimeout(burst,550);
 L.animate([{transform:'none'},{transform:'translateX(-105%) rotate(-7deg)'}],o);
@@ -225,6 +233,13 @@ $('#count').innerHTML=[['Days',s/86400],['Hours',s/3600%24],['Mins',s/60%60],['S
 $('#countmsg').textContent=s?'until 12 March 2027, 6:00 PM':'The celebration has begun!'}
 count();setInterval(count,1000);
 document.addEventListener('click',e=>{const b=e.target.closest('.sw button');if(!b)return;const s=b.parentElement;s.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));s.querySelector('output').textContent=b.dataset.name});
+const dlg=$('#dlg');
+$('#looks').onclick=e=>{const k=e.target.closest('.card').cloneNode(true);k.removeAttribute('style');k.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+k.insertAdjacentHTML('beforeend','<div class="outfits">'+[1,2,3].map(i=>`<img src="photos/outfit${i}.jpg" alt="Outfit example ${i}">`).join('')+'</div>');$('#dbody').replaceChildren(k);document.body.style.overflow='hidden';dlg.showModal()};
+$('#x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>document.body.style.overflow='';
+const plain=/^\p{L}[\p{L}\p{M} .,'’\n-]*$/u;
+const fields=[$('#f [name=name]'),$('#f [name=message]')];
+fields.forEach(f=>f.addEventListener('input',()=>f.setCustomValidity(!f.value||plain.test(f.value.trim())?'':'Please use letters, spaces, commas, periods, apostrophes and hyphens only.')));
 $('#f').onsubmit=async e=>{e.preventDefault();const st=$('#st'),b=e.target.querySelector('button');
 if(!CONFIG.scriptUrl){st.textContent='RSVP is not connected yet. Please message the host.';return}
 b.disabled=true;st.textContent='Sending…';

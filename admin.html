@@ -3,7 +3,7 @@
 <h1>RSVP list</h1><input id="k" type="password" placeholder="gurt"> <button id="go">Show RSVPs</button> <button id="csv" hidden>Download CSV</button>
 <p id="s"></p><div class="w"><table id="t"></table></div>
 <script src="config.js"></script><script>
-let rows=[];const head=['Date sent','Name','Attending','Seats','Message'];
+let rows=[];const head=['Date sent','Name','Attending','Seats','Attendees'];
 go.onclick=async()=>{s.textContent='Loading…';try{
 const j=await(await fetch(CONFIG.scriptUrl,{method:'POST',body:JSON.stringify({action:'list',key:k.value})})).json();
 if(!j.ok){s.textContent='Wrong passcode.';return}rows=j.rows;
