@@ -130,6 +130,9 @@ input,select,textarea{background:#1c1036;color:#f4ecff;border-color:#8b5cd6}
 
 dialog .card{color:#f4ecff}.outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem;width:100%;flex:none}.outfits img{height:auto;aspect-ratio:2/3;border-radius:12px;border:2px solid #c9a2ff}
 .more{margin-top:.8rem;background:linear-gradient(110deg,#ff8fc4,#b98cff,#7fd8e8);color:#2a0a1a;font-weight:700;border:2px solid #fff;border-radius:99px;padding:.5rem 1.2rem;cursor:pointer}dialog .more{display:none}
+
+dialog .card{justify-content:flex-start;padding:1.6rem .8rem 2rem;border-radius:28px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+dialog .card>*{flex-shrink:0}.outfits{grid-template-columns:1fr;gap:.9rem}.outfits img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="env"><button id="gate" aria-label="Open the invitation"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="gl"><stop offset="0" stop-color="#8b4dff" stop-opacity=".55"/><stop offset="1" stop-color="#8b4dff" stop-opacity="0"/></radialGradient><linearGradient id="hd"><stop offset="0" stop-color="#0d0918"/><stop offset=".45" stop-color="#342a4d"/><stop offset="1" stop-color="#0d0918"/></linearGradient><filter id="nb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg><svg class="half l" viewBox="0 0 400 800" aria-hidden="true"><clipPath id="cl"><polygon points="200,-1500 200,110 228,200 178,250 222,300 200,345 200,2300 -1500,2300 -1500,-1500"/></clipPath><g clip-path="url(#cl)"><rect x="-2000" y="-2000" width="4400" height="4800" fill="#07040f"/><circle cx="200" cy="262" r="230" fill="url(#gl)"/>
